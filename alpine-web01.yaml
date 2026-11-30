@@ -2,7 +2,7 @@
 hostname: alpine-web01
 package_update: true
 ssh_pwauth: true
-
+timezone: europe/Stockholm
 bootcmd:
   - printf "nameserver 1.1.1.1\nnameserver 10.6.67.2\n" > /etc/resolv.conf
 

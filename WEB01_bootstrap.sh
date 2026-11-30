@@ -13,6 +13,7 @@ if [[ ! -f $IMG ]]; then
 echo "Image is missing, dowloading..."
 wget -O "$IMG" "$IMGURL"
 fi
+
 # Check if local content folders is created and skip this step if they are
 if ! pvesm status --content snippets | grep -q '^local '; then
   pvesm set local --content iso,vztmpl,backup,snippets
@@ -27,7 +28,6 @@ qm create $VMID \
   --cores 2 \
   --cpu host \
   --ostype l26 \
-  --localtime 0 \
   --net0 virtio,bridge=vmbr0 \
   --scsihw virtio-scsi-pci \
   --serial0 socket \
