@@ -8,7 +8,7 @@ qm create 227 \
 --cores 2 \
 --cpu host \
 --memory 2048 \
-
+--start
 
 
 
