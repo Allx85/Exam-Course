@@ -1,10 +1,10 @@
-#cloud-config
-hostname: alpine-web01
-ssh_pwauth: true
-bootcmd:
-  - printf "nameserver 1.1.1.1\nnameserver 10.6.67.2\n" > /etc/resolv.conf
 
+#cloud-config
+
+hostname: alpine-web01
 manage_etc_hosts: true
+
+ssh_pwauth: true
 
 # Alpine 3.24 repositories
 apk_repos:
@@ -21,21 +21,18 @@ packages:
   - doas
   - ca-certificates
 
-
 users:
   - name: admin
     plain_text_passwd: "p"
     lock_passwd: false
-    groups: wheel
+    groups: [wheel]
     shell: /bin/ash
-    doas: ["permit nopass alpine"]
-
 
 write_files:
   - path: /etc/motd
+    permissions: "0644"
     content: |
       Welcome to alpine-web01
-
 
   - path: /etc/doas.d/admin.conf
     permissions: "0600"
