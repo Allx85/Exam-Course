@@ -25,12 +25,9 @@ qm create $VMID \
   --memory 2048 \
   --cores 2 \
   --cpu host \
+  --ostype 126 \
   --net0 virtio,bridge=vmbr0 \
   --scsihw virtio-scsi-pci \
-  --ide0 local:iso/alpine.iso,media=cdrom \
-  --scsi0 pvepool:20 \
-  --ide2 pvepool:cloudinit \
-  --boot order=ide0 \
   --serial0 socket \
   --vga serial0 \
   --agent enabled=1
