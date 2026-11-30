@@ -7,7 +7,7 @@ packages:
   - curl
 
 users:
-  - name: alpine
+  - name: admin
     groups: wheel
     shell: /bin/ash
     doas: ["permit nopass alpine"]
