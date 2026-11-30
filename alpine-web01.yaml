@@ -1,6 +1,7 @@
 #cloud-config
 hostname: alpine-web01
 package_update: true
+ssh_pwauth: true
 packages:
   - qemu-guest-agent
   - nginx
@@ -8,6 +9,7 @@ packages:
 
 users:
   - name: admin
+    plain_text_passwd: "p"
     groups: wheel
     shell: /bin/ash
     doas: ["permit nopass alpine"]
