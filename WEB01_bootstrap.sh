@@ -37,8 +37,8 @@ qm importdisk $VMID "$IMG" "$STORAGE"
 qm set $VMID --scsi0 "$STORAGE:vm-$VMID-disk-0"
 qm resize $VMID scsi0 20G
 qm set $VMID --ide2 "$STORAGE:cloudinit"
-qm set $VMID --boot order=scsi0
-qm set --sshkeys /root/.ssh/authorized_keys
+qm set $VMID --boot order=scsi0gi
+qm set $VMID --sshkeys /root/.ssh/authorized_keys
 
 qm set $VMID \
   --cicustom "user=local:snippets/$YAMLNAME" \
