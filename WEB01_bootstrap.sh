@@ -27,6 +27,7 @@ qm create $VMID \
   --cores 2 \
   --cpu host \
   --ostype l26 \
+  --localtime 0 \
   --net0 virtio,bridge=vmbr0 \
   --scsihw virtio-scsi-pci \
   --serial0 socket \
