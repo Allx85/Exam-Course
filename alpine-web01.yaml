@@ -5,6 +5,11 @@ ssh_pwauth: true
 bootcmd:
   - printf "nameserver 1.1.1.1\nnameserver 10.6.67.2\n" > /etc/resolv.conf
 
+packages:
+  - qemu-guest-agent
+  - nginx
+  - curl
+
 users:
   - name: admin
     plain_text_passwd: "p"
@@ -12,8 +17,7 @@ users:
     groups: wheel
     shell: /bin/ash
     doas: ["permit nopass alpine"]
-    ssh_authorized_keys:
-      - ssh-ed25519
+
 
 write_files:
   - path: /etc/motd
@@ -21,7 +25,6 @@ write_files:
       Welcome to alpine-web01
 
 runcmd:
-  - do apk update && apk add nginx curl 
   - rc-update add qemu-guest-agent default
   - rc-service qemu-guest-agent start
   - rc-update add nginx default
