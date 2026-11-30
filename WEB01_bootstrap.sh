@@ -13,6 +13,7 @@ if [[ ! -f $IMG ]]; then
 echo "Image is missing, dowloading..."
 wget -O "$IMG" "$IMGURL"
 fi
+
 # Check if local content folders is created and skip this step if they are
 if ! pvesm status --content snippets | grep -q '^local '; then
   pvesm set local --content iso,vztmpl,backup,snippets
@@ -43,6 +44,6 @@ qm set $VMID --sshkeys /root/.ssh/authorized_keys
 qm set $VMID \
   --cicustom "user=local:snippets/$YAMLNAME" \
   --ipconfig0 ip=10.6.67.226/24,gw=10.6.67.1 \
-  --nameserver 10.6.67.2
+  --nameserver "10.6.67.2 1.1.1.1"
 
 qm start $VMID
