@@ -1,5 +1,6 @@
 #!/bin/bash
 IMGURL=https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/cloud/alpine-3.24.4-x86_64-cloudinit-r0.qcow2
+IMGPATH="/var/lib/vz/template/iso"
 IMG="$IMGPATH/$(basename "$IMGURL")"
 SNIPPETS="/var/lib/vz/snippets"
 
@@ -18,7 +19,7 @@ if ! pvesm status --content snippets | grep -q '^local '; then
 fi
 
 mkdir -p "$SNIPPETS"
-cp alpine-web01.yaml "$SNIPPETS"
+cp "$(dirname "$0")/$YAMLNAME" "$SNIPPETS/"
 
 qm create $VMID \
   --name $VMNAME \
@@ -29,7 +30,7 @@ qm create $VMID \
   --net0 virtio,bridge=vmbr0 \
   --scsihw virtio-scsi-pci \
   --serial0 socket \
-  --vga serial0 \
+  --vga std \
   --agent enabled=1
 
 qm importdisk $VMID "$IMG" "$STORAGE"
@@ -37,6 +38,7 @@ qm set $VMID --scsi0 "$STORAGE:vm-$VMID-disk-0"
 qm resize $VMID scsi0 20G
 qm set $VMID --ide2 "$STORAGE:cloudinit"
 qm set $VMID --boot order=scsi0
+qm set --sshkeys /root/.ssh/authorized_keys
 
 qm set $VMID \
   --cicustom "user=local:snippets/$YAMLNAME" \
