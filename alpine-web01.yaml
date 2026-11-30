@@ -1,25 +1,9 @@
-
 #cloud-config
-
 hostname: alpine-web01
-manage_etc_hosts: true
-
 ssh_pwauth: true
 
-# Alpine 3.24 repositories
-apk_repos:
-  alpine_repo:
-    version: "v3.24"
-    community_enabled: true
-
-package_update: true
-
-packages:
-  - qemu-guest-agent
-  - nginx
-  - curl
-  - doas
-  - ca-certificates
+bootcmd:
+  - printf "search virt.lab\nnameserver 10.6.67.2\nnameserver 1.1.1.1\n" > /etc/resolv.conf
 
 users:
   - name: admin
@@ -33,14 +17,14 @@ write_files:
     permissions: "0644"
     content: |
       Welcome to alpine-web01
-
   - path: /etc/doas.d/admin.conf
     permissions: "0600"
     content: |
       permit nopass admin
 
 runcmd:
-  - [rc-update, add, qemu-guest-agent, default]
-  - [rc-service, qemu-guest-agent, start]
-  - [rc-update, add, nginx, default]
-  - [rc-service, nginx, start]
+  - for i in 1 2 3 4 5 6 7 8 9 10; do apk update && apk add nginx curl qemu-guest-agent && break; sleep 6; done
+  - rc-update add qemu-guest-agent default
+  - rc-service qemu-guest-agent start
+  - rc-update add nginx default
+  - rc-service nginx start
