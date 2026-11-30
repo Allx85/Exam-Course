@@ -10,6 +10,7 @@ packages:
 users:
   - name: admin
     plain_text_passwd: "p"
+    lock_passwd: false
     groups: wheel
     shell: /bin/ash
     doas: ["permit nopass alpine"]
