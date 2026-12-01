@@ -22,5 +22,5 @@ qm set $VMID --boot order=scsi0
 
 qm template $VMID
 
-qm clone $VMID 300 --name Ubuntulol
+
 
