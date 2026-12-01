@@ -30,7 +30,7 @@ write_files:
 
 runcmd:
   - git clone https://github.com/Allx85/Exam-Course.git /tmp/web
-  - cp /tmp/web/exam-course/html/index.html /var/www/localhost/htdocs/index.html 
+  - cp /tmp/web/html/index.html /var/www/localhost/htdocs/index.html 
   - rc-update add qemu-guest-agent default
   - rc-service qemu-guest-agent start
   - rc-update add nginx default
