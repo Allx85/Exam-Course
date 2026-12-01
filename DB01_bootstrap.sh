@@ -22,7 +22,7 @@ CLOUDINIT="local:snippets/alpine-db01.yaml"
 
 qm clone $TEMPLATE $VMID --name $VMNAME --full 1
 
-qm resize $VMID scsi0 20G
+#qm resize $VMID scsi0 20G
 
 qm set $VMID --net0 "$NETWORK"
 

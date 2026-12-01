@@ -8,7 +8,10 @@ bootcmd:
 
 packages:
   - mariadb
-
+  - git
+  - python3
+  - py3-flask
+  
 users:
   - name: admin
     plain_text_passwd: "p"
