@@ -1,9 +1,9 @@
 #!/bin/bash
 
-#wget -P /var/lib/vz/template/iso https://cloud-images.ubuntu.com/bionic/current/bionic-server-cloudimg-amd64.img
+wget -P /var/lib/vz/template/iso https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/cloud/alpine-3.24.4-x86_64-cloudinit-r0.qcow
 
-
-qm create 9002 \
+VMID=9000
+qm create $VMID \
 	--name DB01 \
 	--memory 4096 \
 	--cores 2 \
@@ -14,11 +14,11 @@ qm create 9002 \
 	--scsihw virtio-scsi-pci \
 	--vga std \
 
-qm set 9002 --scsi0 pvepool:0,import-from=/var/lib/vz/template/iso/bionic-server-cloudimg-amd64.img
+qm set $VMID --scsi0 pvepool:0,import-from=/var/lib/vz/template/iso/bionic-server-cloudimg-amd64.img
 
-qm set 9002 --ide2 pvepool:cloudinit
+qm set $VMID --ide2 pvepool:cloudinit
 
-qm set 9002 --boot order=scsi0
+qm set $VMID --boot order=scsi0
 
-qm start 9002
+qm start $VMID
 
