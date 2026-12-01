@@ -1,8 +1,8 @@
 #!/bin/bash
 
-wget -P /var/lib/vz/template/iso https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/cloud/alpine-3.24.4-x86_64-cloudinit-r0.qcow
+#wget -P /var/lib/vz/template/iso https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/cloud/alpine-3.24.4-x86_64-cloudinit-r0.qcow2
 
-VMID=9000
+VMID=9001
 qm create $VMID \
 	--name DB01 \
 	--memory 4096 \
@@ -14,7 +14,7 @@ qm create $VMID \
 	--scsihw virtio-scsi-pci \
 	--vga std \
 
-qm set $VMID --scsi0 pvepool:0,import-from=/var/lib/vz/template/iso/alpine-3.24.4-x86_64-cloudinit-r0.qcow
+qm set $VMID --scsi0 pvepool:0,import-from=/var/lib/vz/template/iso/alpine-3.24.4-x86_64-cloudinit-r0.qcow2
 
 qm set $VMID --ide2 pvepool:cloudinit
 
