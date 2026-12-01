@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 VMID=9000
-
+SNIPPETS="/var/lib/vz/snippets"
 IMGURL=https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/cloud/alpine-3.24.4-x86_64-cloudinit-r0.qcow2
 IMGPATH="/var/lib/vz/template/iso"
 IMG="$IMGPATH/$(basename "$IMGURL")"
