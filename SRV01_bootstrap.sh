@@ -1,5 +1,7 @@
 #!/bin/bash
 
+cp ./SRV01.yaml /var/lib/vz/snippets
+
 qm create 227 \
 --name SRV01 \
 --scsihw virtio-scsi-pci \
@@ -15,8 +17,10 @@ qm create 227 \
 
 
 qm set 227 \
+--cicustom "user=local:snippets/SRV01.yaml" \
 --sshkeys /root/.ssh/authorized_keys \
---ipconfig ip=10.6.67.227/24,gw=10.6.67.1/24 \
+--ipconfig0 ip=10.6.67.227/24,gw=10.6.67.1/24 \
+--nameserver "10.6.67.2 1.1.1.1"
 
 # --citype nocloud \
 # --ciuser admin \
