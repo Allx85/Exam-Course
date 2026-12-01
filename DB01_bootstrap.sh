@@ -14,7 +14,7 @@ qm create $VMID \
 	--scsihw virtio-scsi-pci \
 	--vga std \
 
-qm set $VMID --scsi0 pvepool:0,import-from=/var/lib/vz/template/iso/bionic-server-cloudimg-amd64.img
+qm set $VMID --scsi0 pvepool:0,import-from=/var/lib/vz/template/iso/alpine-3.24.4-x86_64-cloudinit-r0.qcow
 
 qm set $VMID --ide2 pvepool:cloudinit
 
