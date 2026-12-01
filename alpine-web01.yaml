@@ -2,8 +2,10 @@
 hostname: alpine-web01
 ssh_pwauth: true
 
-bootcmd:
-  - printf "search virt.lab\nnameserver 10.6.67.2\nnameserver 1.1.1.1\n" > /etc/resolv.conf
+packages:
+- nginx
+- curl
+- qemu-guest-agent
 
 users:
   - name: admin
@@ -17,13 +19,8 @@ write_files:
     permissions: "0644"
     content: |
       Welcome to alpine-web01
-  - path: /etc/doas.d/admin.conf
-    permissions: "0600"
-    content: |
-      permit nopass admin
 
 runcmd:
-  - for i in 1 2 3 4 5 6 7 8 9 10; do apk update && apk add nginx curl qemu-guest-agent && break; sleep 6; done
   - rc-update add qemu-guest-agent default
   - rc-service qemu-guest-agent start
   - rc-update add nginx default
