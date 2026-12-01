@@ -1,6 +1,7 @@
 #!/bin/bash
 
-wget https://cloud-images.ubuntu.com/bionic/current/bionic-server-cloudimg-amd64.img
+wget -P /var/lib/vz/template/iso https://cloud-images.ubuntu.com/bionic/current/bionic-server-cloudimg-amd64.img
+
 
 qm create 9000 \
 	--name DB01 \
@@ -13,9 +14,10 @@ qm create 9000 \
 	--scsihw virtio-scsi-pci \
 	--vga serial0 \
 
-qm set 9000 --scsi local-lvm:0,import-from=/path/to/bionic-server-cloudimg-amd64.img
+qm set 9000 --scsi local-lvm:0,import-from=/var/lib/vz/template/iso/bionic-server-cloudimg-amd64.img
 
 qm set 9000 --ide2 local-lvm:cloudinit
 
 qm set 9000 --boot order=scsi0
 
+/var/
