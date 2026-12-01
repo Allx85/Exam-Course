@@ -20,4 +20,3 @@ qm set 9000 --ide2 local-lvm:cloudinit
 
 qm set 9000 --boot order=scsi0
 
-/var/
