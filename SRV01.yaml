@@ -3,7 +3,7 @@ hostname: SRV01
 ssh_pwauth: true
 
 bootcmd:
-- echo "search virt.lab\nnameserver 10.6.67.2\n" > /etc/resolv.conf
+- printf "search virt.lab\nnameserver 10.6.67.2\n" > /etc/resolv.conf
 
 packages:
   - python3
