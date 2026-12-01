@@ -14,7 +14,7 @@ YAMLNAME="alpine-web01.yaml"
 cp "$(dirname "$0")/$YAMLNAME" "$SNIPPETS/"
 
 qm clone 9000 --name "$VMNAME"  full 1
-qm set --net0 "$NETWORK"
+qm set $VMID --net0 "$NETWORK"
 qm set $VMID --sshkeys /root/.ssh/authorized_keys
 
 qm set $VMID \

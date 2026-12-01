@@ -20,7 +20,8 @@ mkdir -p "$SNIPPETS"
 
 if qm config "$VMID" &>/dev/null; then
 echo "STATUS: VMID $VMID already exists!"
-else
+exit 0
+fi
 
 qm create $VMID \
 	--memory 4096 \
@@ -30,9 +31,6 @@ qm create $VMID \
 	--ostype l26 \
 	--scsihw virtio-scsi-pci \
 	--vga std \
-
-fi
-
 
 
 qm set $VMID --scsi0 pvepool:0,import-from=/var/lib/vz/template/iso/alpine-3.24.4-x86_64-cloudinit-r0.qcow2
