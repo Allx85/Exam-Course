@@ -7,9 +7,6 @@ bootcmd:
   - printf "search virt.lab\nnameserver 10.6.67.2\nnameserver 1.1.1.1\n" > /etc/resolv.conf
 
 packages:
-  - qemu-guest-agent
-  - Python3
-  - Flask
   - mariadb
 
 users:
@@ -22,4 +19,4 @@ users:
 runcmd:
   - mkdir /opt/gitclones
   - git clone https://github.com/Allx85/Exam-Course.git /opt/gitclones
-  
+
