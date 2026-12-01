@@ -20,5 +20,7 @@ qm set $VMID --ide2 pvepool:cloudinit
 
 qm set $VMID --boot order=scsi0
 
-qm start $VMID
+qm template $VMID
+
+qm clone $VMID 300 --name Ubuntulol
 
