@@ -25,6 +25,20 @@ write_files:
     content: |
       Welcome to alpine-web01
 
+  - path: /etc/nginx/http.d/default.conf
+    permissions: "0644"
+    content: |
+      server {
+          listen 80 default_server;
+          server_name _;
+          root /var/www/localhost/htdocs;
+          index index.html;
+
+          location / {
+              try_files $uri $uri/ =404;
+          }
+      }
+
 
 runcmd:
   - git clone https://github.com/Allx85/Exam-Course.git /tmp/web
