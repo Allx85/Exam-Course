@@ -1,0 +1,25 @@
+#Cloud-config
+
+hostname: DB01
+ssh_pwauth: true
+
+bootcmd:
+  - printf "search virt.lab\nnameserver 10.6.67.2\nnameserver 1.1.1.1\n" > /etc/resolv.conf
+
+packages:
+  - qemu-guest-agent
+  - Python3
+  - Flask
+  - mariadb
+
+users:
+  - name: admin
+    plain_text_passwd: "p"
+    lock_passwd: false
+    groups: [wheel]
+    shell: /bin/ash
+
+runcmd:
+  - mkdir /opt/gitclones
+  - git clone https://github.com/Allx85/Exam-Course.git /opt/gitclones
+  
