@@ -1,44 +1,20 @@
 #!/bin/bash
-IMGURL=https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/cloud/alpine-3.24.4-x86_64-cloudinit-r0.qcow2
-IMGPATH="/var/lib/vz/template/iso"
-IMG="$IMGPATH/$(basename "$IMGURL")"
+
+# shellcheck disable=SC1091
+source "template.sh"
+
 SNIPPETS="/var/lib/vz/snippets"
 
 VMNAME="WEB01"
 VMID="205"
-STORAGE="pvepool"
+NETWORK="virtio=BC:24:11:00:02:05,bridge=vmbr0"
 YAMLNAME="alpine-web01.yaml"
 
-if [[ ! -f $IMG ]]; then
-echo "Image is missing, dowloading..."
-wget -O "$IMG" "$IMGURL"
-fi
 
-# Check if local content folders is created and skip this step if they are
-if ! pvesm status --content snippets | grep -q '^local '; then
-  pvesm set local --content iso,vztmpl,backup,snippets
-fi
-
-mkdir -p "$SNIPPETS"
 cp "$(dirname "$0")/$YAMLNAME" "$SNIPPETS/"
 
-qm create $VMID \
-  --name $VMNAME \
-  --memory 2048 \
-  --cores 2 \
-  --cpu host \
-  --ostype l26 \
-  --net0 virtio=BC:24:11:00:02:05,bridge=vmbr0 \
-  --scsihw virtio-scsi-pci \
-  --serial0 socket \
-  --vga std \
-  --agent enabled=1
+qm clone 9000 --name "$VMNAME" --net0 "$NETWORK" full 1
 
-qm importdisk $VMID "$IMG" "$STORAGE"
-qm set $VMID --scsi0 "$STORAGE:vm-$VMID-disk-0"
-qm resize $VMID scsi0 20G
-qm set $VMID --ide2 "$STORAGE:cloudinit"
-qm set $VMID --boot order=scsi0
 qm set $VMID --sshkeys /root/.ssh/authorized_keys
 
 qm set $VMID \
