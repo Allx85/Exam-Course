@@ -4,7 +4,7 @@ qm create 227 \
 --name SRV01 \
 --scsihw virtio-scsi-pci \
 --ide2 local-lvm:cloudinit \
---scsi0 local-lvm:20,import-from=/var/lib/vz/template/iso/alpine-3.24.4-x86_64-cloudinit-r0.qcow2 \
+--scsi0 local-lvm:20,import-from=pvepool:/var/lib/vz/template/iso/alpine-3.24.4-x86_64-cloudinit-r0.qcow2 \
 --bios seabios \
 --cores 2 \
 --cpu host \
