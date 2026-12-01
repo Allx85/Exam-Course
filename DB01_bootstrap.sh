@@ -14,9 +14,9 @@ qm create 9002 \
 	--scsihw virtio-scsi-pci \
 	--vga std \
 
-qm set 9002 --scsi0 local-lvm:0,import-from=/var/lib/vz/template/iso/bionic-server-cloudimg-amd64.img
+qm set 9002 --scsi0 pvepool:0,import-from=/var/lib/vz/template/iso/bionic-server-cloudimg-amd64.img
 
-qm set 9002 --ide2 local-lvm:cloudinit
+qm set 9002 --ide2 pvepool:cloudinit
 
 qm set 9002 --boot order=scsi0
 
