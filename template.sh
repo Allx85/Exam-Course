@@ -36,7 +36,6 @@ qm create $VMID \
 qm set $VMID --scsi0 pvepool:0,import-from=/var/lib/vz/template/iso/alpine-3.24.4-x86_64-cloudinit-r0.qcow2
 
 qm set $VMID --ide2 pvepool:cloudinit
-qm resize $VMID scsi0 20G
 
 qm set $VMID --boot order=scsi0
 

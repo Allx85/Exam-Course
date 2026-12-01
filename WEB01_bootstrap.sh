@@ -17,6 +17,8 @@ qm clone 9000 $VMID --name "$VMNAME" --full 1
 qm set $VMID --net0 "$NETWORK"
 qm set $VMID --sshkeys /root/.ssh/authorized_keys
 
+qm resize $VMID scsi0 20G
+
 qm set $VMID \
   --cicustom "user=local:snippets/$YAMLNAME" \
   --ipconfig0 ip=10.6.67.226/24,gw=10.6.67.1 \
