@@ -4,11 +4,15 @@ ssh_pwauth: true
 
 bootcmd:
   - printf "search virt.lab\nnameserver 10.6.67.2\nnameserver 1.1.1.1\n" > /etc/resolv.conf
+  - mkdir -p /var/www/localhost/htdocs
+  
 
 packages:
 - nginx
 - curl
 - qemu-guest-agent
+- git
+
 
 users:
   - name: admin
@@ -23,7 +27,10 @@ write_files:
     content: |
       Welcome to alpine-web01
 
+
 runcmd:
+  - git clone https://github.com/Allx85/Exam-Course.git /tmp/web
+  - cp /tmp/web/exam-course/html/index.html /var/www/localhost/htdocs/index.html 
   - rc-update add qemu-guest-agent default
   - rc-service qemu-guest-agent start
   - rc-update add nginx default
