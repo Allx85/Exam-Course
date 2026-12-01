@@ -1,7 +1,7 @@
 #!/bin/bash
+DIR="$(dirname "$(readlink -f "$0")")"
+"$DIR/template.sh"
 
-# shellcheck disable=SC1091
-source "template.sh"
 
 SNIPPETS="/var/lib/vz/snippets"
 
