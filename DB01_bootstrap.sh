@@ -22,6 +22,9 @@
 
 #qm template $VMID
 
+# copy yaml to snippets
+cp ./alpine-db01.yaml /var/lib/vz/snippets/
+
 #TEMPLATE
 TEMPLATE=9000
 
@@ -33,7 +36,7 @@ VMNAME="DB01"
 NETWORK="virtio=BC:22:04:12:02:21,bridge=vmbr0"
 
 #Cloud-init
-CLOUDINIT="local:snippets/alpine-db01.yaml"
+CLOUDINIT="/var/lib/vz/snippets/alpine-db01.yaml"
 
 
 
