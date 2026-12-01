@@ -1,0 +1,13 @@
+#cloud-config
+hostname: SRV01
+ssh_pwauth: true
+
+packages:
+  - python3
+  - flask
+
+users:
+  - name: admin
+    plain_text_passwd: "p"
+    lock_passwd: false
+    groups: [wheel]

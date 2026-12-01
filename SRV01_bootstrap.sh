@@ -20,7 +20,7 @@ qm set 227 \
 --cicustom "user=local:snippets/SRV01.yaml" \
 --sshkeys /root/.ssh/authorized_keys \
 --ipconfig0 ip=10.6.67.227/24,gw=10.6.67.1/24 \
---nameserver "10.6.67.2 1.1.1.1"
+--nameserver "10.6.67.2"
 
 # --citype nocloud \
 # --ciuser admin \
