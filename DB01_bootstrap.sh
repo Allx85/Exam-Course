@@ -12,7 +12,7 @@ qm create 9001 \
 	--ostype l26 \
 	--net0 virtio=BC:22:04:12:02:21,bridge=vmbr0 \
 	--scsihw virtio-scsi-pci \
-	--vga serial0 \
+	--vga std \
 
 qm set 9001 --scsi0 local-lvm:0,import-from=/var/lib/vz/template/iso/bionic-server-cloudimg-amd64.img
 
