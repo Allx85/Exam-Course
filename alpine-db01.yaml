@@ -7,11 +7,11 @@ bootcmd:
   - printf "search virt.lab\nnameserver 10.6.67.2\nnameserver 1.1.1.1\n" > /etc/resolv.conf
 
 packages:
-  - mariadb
+  - mariadb mariadb-client
   - git
   - python3
   - py3-flask
-  
+
 users:
   - name: admin
     plain_text_passwd: "p"
