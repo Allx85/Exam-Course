@@ -15,6 +15,7 @@ qm create 227 \
 --net0 virtio=BC:24:11:00:02:01,bridge=vmbr0 \
 --serial0 socket 
 
+qm resize 227 scsi0 20G
 
 qm set 227 \
 --cicustom "user=local:snippets/SRV01.yaml" \
