@@ -3,7 +3,7 @@ DIR="$(dirname "$(readlink -f "$0")")"
 "$DIR/template.sh"
 
 # copy yaml to snippets
-cp ./alpine-db01.yaml /var/lib/vz/snippets/
+cp ./alpine-db01.yaml /mnt/pve/snippetslagring/snippets/
 
 #TEMPLATE
 TEMPLATE=9000
@@ -16,7 +16,7 @@ VMNAME="DB01"
 NETWORK="virtio=BC:22:04:12:02:21,bridge=vmbr0"
 
 #Cloud-init
-CLOUDINIT="local:snippets/alpine-db01.yaml"
+CLOUDINIT="snippetslagring:snippets/alpine-db01.yaml"
 
 
 
