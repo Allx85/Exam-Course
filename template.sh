@@ -1,20 +1,16 @@
 #!/bin/bash
 set -e
 VMID=9000
-SNIPPETS="/var/lib/vz/snippets"
+SNIPPETS="/mnt/pve/snippetslagring/snippets/"
 IMGURL=https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/cloud/alpine-3.24.4-x86_64-cloudinit-r0.qcow2
-IMGPATH="/var/lib/vz/template/iso"
+IMGPATH="/mnt/pve/snippetslagring/template/iso"
 IMG="$IMGPATH/$(basename "$IMGURL")"
 
 if [[ ! -f $IMG ]]; then
-echo "Image is missing, dowloading..."
+echo "Image is missing in $IMGPATH, dowloading..."
 wget -O "$IMG" "$IMGURL"
 fi
 
-# Check if local content folders is created and skip this step if they are
-if ! pvesm status --content snippets | grep -q '^local '; then
-  pvesm set local --content iso,vztmpl,backup,snippets
-fi
 
 mkdir -p "$SNIPPETS"
 
@@ -33,8 +29,7 @@ qm create $VMID \
 	--vga std 
 	
 
-qm set $VMID --scsi0 pvepool:0,import-from=/var/lib/vz/template/iso/alpine-3.24.4-x86_64-cloudinit-r0.qcow2
-
+qm set $VMID --scsi0 pvepool:0,import-from="$IMGPATH" "$IMG"
 qm set $VMID --ide2 pvepool:cloudinit
 
 qm set $VMID --boot order=scsi0

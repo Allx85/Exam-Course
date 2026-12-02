@@ -3,7 +3,7 @@ DIR="$(dirname "$(readlink -f "$0")")"
 "$DIR/template.sh"
 
 
-SNIPPETS="/var/lib/vz/snippets"
+SNIPPETS="mnt/pve/snippetslagring/snippets/"
 
 VMNAME="WEB01"
 VMID="205"
