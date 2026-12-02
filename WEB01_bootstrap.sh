@@ -3,7 +3,7 @@ DIR="$(dirname "$(readlink -f "$0")")"
 "$DIR/template.sh"
 
 
-SNIPPETS="mnt/pve/snippetslagring/snippets/"
+SNIPPETS="/mnt/pve/snippetslagring/snippets/"
 
 VMNAME="WEB01"
 VMID="205"
@@ -20,7 +20,7 @@ qm set $VMID --sshkeys /root/.ssh/authorized_keys
 qm resize $VMID scsi0 20G
 
 qm set $VMID \
-  --cicustom "user=local:snippets/$YAMLNAME" \
+  --cicustom "snippetslagring:snippets/$YAMLNAME" \
   --ipconfig0 ip=10.6.67.226/24,gw=10.6.67.1 \
   --nameserver "10.6.67.2 1.1.1.1"
 
