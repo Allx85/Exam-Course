@@ -3,11 +3,42 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nginx</title>
+    <title>Nginx server</title>
   </head>
   <body>
     <h1>Welcome to LAJ IT</h1>
     <p>Why was the computer cold?</p>
     <b>It left its Windows open.</b>
+
+    <div id="container"></div>
+
+    <script>
+      async function getData() {
+        const url = "http://10.6.67.227";
+        try {
+          const response = await fetch(url);
+
+          if (!response.ok) {
+            console.log(response.status);
+            throw new Error(`StatusCode: ${response.status}`);
+          }
+          const result = await response.json();
+          console.log(result);
+          console.log(response);
+
+          container.innerHTML = `
+          <p>${JSON.stringify(result)}</p>
+          `;
+
+          console.log(result);
+        } catch (error) {
+          console.error(error.message);
+
+          container.innerHTML = `
+<p>Something went wrong. Please try again later.</p>`;
+        }
+      }
+      getData();
+    </script>
   </body>
 </html>

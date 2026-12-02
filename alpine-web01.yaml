@@ -35,7 +35,7 @@ write_files:
           index index.html;
 
           location / {
-              try_files $uri $uri/ =404;
+            add_header Access-Control-Allow-Origin "http://127.0.0.1:5500" always;
           }
       }
 
