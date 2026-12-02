@@ -6,6 +6,7 @@ IMGURL=https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/cloud/alpine-3.24.4-
 IMGPATH="/mnt/pve/snippetslagring/template/iso"
 IMG="$IMGPATH/$(basename "$IMGURL")"
 
+
 if [[ ! -f $IMG ]]; then
 echo "Image is missing in $IMGPATH, dowloading..."
 wget -O "$IMG" "$IMGURL"
@@ -29,7 +30,7 @@ qm create $VMID \
 	--vga std 
 	
 
-qm set $VMID --scsi0 pvepool:0,import-from="$IMGPATH" "$IMG"
+qm set $VMID --scsi0 pvepool:0,import-from="$IMG"
 qm set $VMID --ide2 pvepool:cloudinit
 
 qm set $VMID --boot order=scsi0
