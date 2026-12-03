@@ -14,9 +14,15 @@
 
     <script>
       async function getData() {
-        const url = "http://10.6.67.227";
+        const url = "http://10.6.67.227/get/data";
+        const container = document.getElementById("container");
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 2000);
+
+        container.textContent = "Loading…";
+
         try {
-          const response = await fetch(url);
+          const response = await fetch(url, { signal: controller.signal });
 
           if (!response.ok) {
             console.log(response.status);
@@ -32,13 +38,15 @@
 
           console.log(result);
         } catch (error) {
-          console.error(error.message);
-
-          container.innerHTML = `
-<p>Something went wrong. Please try again later.</p>`;
+          console.error("Request or response handling failed:", error);
+          container.textContent = "Something went wrong. Please try again later.";
+        } finally {
+          clearTimeout(timeoutId);
         }
       }
-      getData();
+      getData().catch((error) => {
+        console.error("Unexpected getData failure:", error);
+      });
     </script>
   </body>
 </html>
