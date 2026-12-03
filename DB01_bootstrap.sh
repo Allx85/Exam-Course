@@ -30,7 +30,7 @@ qm set $VMID --cicustom "user=$CLOUDINIT"
 
 qm set $VMID --ipconfig0 ip=10.6.67.228/24,gw=10.6.67.1
 
-qm start $VMID
+ha-manager add vm:${VMID} --state started --max_restart 2 --max_relocate 1
 
 
 
