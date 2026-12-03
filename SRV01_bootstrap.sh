@@ -1,6 +1,6 @@
 #!/bin/bash
 
-cp ./SRV01.yaml /var/lib/vz/snippets
+cp ./SRV01.yaml /mnt/pve/snippetslagring/snippets/
 
 qm create 227 \
 --name SRV01 \
