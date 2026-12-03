@@ -8,6 +8,7 @@ bootcmd:
 packages:
   - python3
   - py3-flask
+  - py3-flask-cors
 
 users:
   - name: admin
