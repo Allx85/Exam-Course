@@ -15,7 +15,8 @@ cp "$(dirname "$0")/$YAMLNAME" "$SNIPPETS/"
 
 qm clone 9000 $VMID --name "$VMNAME" --full 1
 qm set $VMID --net0 "$NETWORK"
-qm set $VMID --sshkeys /root/.ssh/authorized_keys
+#qm set $VMID --sshkeys /root/.ssh/authorized_keys
+qm set $VMID --serial0 socket
 
 qm resize $VMID scsi0 20G
 
