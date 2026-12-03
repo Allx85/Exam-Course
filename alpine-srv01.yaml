@@ -7,6 +7,7 @@ bootcmd:
 
 packages:
   - python3
+  - py3-flask
 
 users:
   - name: admin
