@@ -25,4 +25,4 @@ qm set $VMID \
   --ipconfig0 ip=10.6.67.226/24,gw=10.6.67.1 \
   --nameserver "10.6.67.2 1.1.1.1"
 
-qm start $VMID
+ha-manager add vm:${VMID} --state started --max_restart 2 --max_relocate 1
