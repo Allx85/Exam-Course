@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>USS TREASURE | Deep Sea Explorer</title>
+
+<title>Azeroth | Explorer's Guild</title>
 
 <style>
 * {
@@ -13,394 +14,313 @@
 
 body {
     margin: 0;
-    font-family: 'Courier New', monospace;
-    background: #041522;
-    color: #d6f5ff;
-    overflow-x: hidden;
+    background: #100e19;
+    color: #e8d8b0;
+    font-family: Georgia, serif;
 }
 
 /* HEADER */
 
 header {
     text-align: center;
-    padding: 25px;
-    background: #082638;
-    border-bottom: 2px solid #1c6078;
+    padding: 30px 15px;
+    background: linear-gradient(#171321, #252033);
+    border-bottom: 2px solid #9c753d;
 }
 
 header h1 {
     margin: 0;
-    letter-spacing: 7px;
-    color: #69d9ed;
-    font-size: 30px;
+    font-size: 34px;
+    letter-spacing: 6px;
+    color: #e6c477;
+    text-shadow: 0 0 15px #b58b42;
 }
 
 header p {
-    color: #75aabb;
-    letter-spacing: 3px;
+    color: #9c947f;
+    letter-spacing: 4px;
     font-size: 12px;
 }
 
-/* OCEAN */
+/* WORLD */
 
-.ocean {
-    min-height: 1050px;
+.world {
+    min-height: 1100px;
     position: relative;
     overflow: hidden;
-    background: linear-gradient(
-        180deg,
-        #0b4561 0%,
-        #07344d 40%,
-        #031b2c 100%
-    );
+    background:
+        linear-gradient(
+            rgba(12, 12, 24, 0.55),
+            rgba(12, 12, 24, 0.95)
+        ),
+        url("https://images.unsplash.com/photo-1511497584788-876760111969?w=1800")
+        center / cover fixed;
 }
 
-/* LIGHT RAYS */
+/* AMBIENT LIGHT */
 
-.ocean::before {
+.world::before {
     content: "";
     position: absolute;
-    top: 0;
-    left: 20%;
-    width: 200px;
-    height: 600px;
-    background: #5ccce5;
-    opacity: 0.08;
-    transform: rotate(20deg);
-    filter: blur(40px);
-    pointer-events: none;
+    width: 500px;
+    height: 500px;
+    background: #563a9e;
+    filter: blur(130px);
+    opacity: 0.25;
+    left: 50%;
+    top: 100px;
+    transform: translateX(-50%);
 }
 
-/* BUBBLES */
+/* HERO */
 
-.bubble {
-    position: absolute;
-    bottom: -30px;
-    width: 12px;
-    height: 12px;
-    border: 2px solid #a1eaff;
-    border-radius: 50%;
-    opacity: 0.6;
-    animation: rise 9s linear infinite;
-}
-
-.bubble:nth-child(1) {
-    left: 10%;
-    animation-delay: 0s;
-}
-
-.bubble:nth-child(2) {
-    left: 30%;
-    animation-delay: 3s;
-}
-
-.bubble:nth-child(3) {
-    left: 70%;
-    animation-delay: 1s;
-}
-
-.bubble:nth-child(4) {
-    left: 90%;
-    animation-delay: 5s;
-}
-
-.bubble:nth-child(5) {
-    left: 55%;
-    animation-delay: 2s;
-}
-
-@keyframes rise {
-    from {
-        transform: translateY(0);
-        opacity: 0;
-    }
-
-    20% {
-        opacity: 0.7;
-    }
-
-    to {
-        transform: translateY(-1100px);
-        opacity: 0;
-    }
-}
-
-/* SUBMARINE */
-
-.submarine {
+.hero {
+    text-align: center;
+    padding: 55px 20px 10px;
     position: relative;
-    width: 430px;
-    height: 150px;
-    margin: 110px auto 0;
-    animation: float 4s ease-in-out infinite;
-    z-index: 2;
 }
 
-@keyframes float {
+.hero h2 {
+    color: #f0d18a;
+    font-size: 34px;
+    letter-spacing: 4px;
+    text-shadow: 0 0 20px #c28b40;
+}
+
+.hero p {
+    color: #c1b69d;
+    font-size: 15px;
+}
+
+/* PORTAL */
+
+.portal-area {
+    height: 360px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.portal {
+    width: 210px;
+    height: 300px;
+    border-radius: 50%;
+    border: 8px solid #9472d5;
+    background: radial-gradient(
+        ellipse,
+        #b58aff 0%,
+        #5531a4 35%,
+        #151027 75%
+    );
+    box-shadow:
+        0 0 20px #9b71ff,
+        0 0 50px #7044c8,
+        inset 0 0 40px #d4b5ff;
+    animation: portalPulse 3s ease-in-out infinite;
+    position: relative;
+}
+
+.portal::before {
+    content: "";
+    position: absolute;
+    inset: -23px;
+    border: 3px dashed #d2b56c;
+    border-radius: 50%;
+    animation: rotate 18s linear infinite;
+}
+
+.portal::after {
+    content: "✧";
+    position: absolute;
+    color: #fff3cc;
+    font-size: 60px;
+    top: 38%;
+    left: 38%;
+    text-shadow: 0 0 25px white;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes portalPulse {
     0%, 100% {
-        transform: translateY(0);
+        transform: scale(1);
+        box-shadow: 0 0 20px #9b71ff, 0 0 50px #7044c8;
     }
 
     50% {
-        transform: translateY(-15px);
+        transform: scale(1.04);
+        box-shadow: 0 0 40px #b99aff, 0 0 90px #7044c8;
     }
 }
 
-/* HULL */
-
-.hull {
-    position: absolute;
-    width: 360px;
-    height: 110px;
-    left: 30px;
-    top: 25px;
-    background: linear-gradient(
-        180deg,
-        #e6b84f,
-        #a97825 55%,
-        #704a1c
-    );
-    border-radius: 100px;
-    border: 4px solid #e8c66c;
-    box-shadow: 0 15px 25px #00121e;
-    z-index: 2;
+@keyframes rotate {
+    to { transform: rotate(360deg); }
 }
 
-.hull::after {
-    content: "";
-    position: absolute;
-    left: 30px;
-    right: 30px;
-    top: 12px;
-    height: 2px;
-    background: #ffe6a1;
-    opacity: 0.5;
+@keyframes glow {
+    from { opacity: 0.5; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1.2); }
 }
 
-/* WINDOWS */
+/* MAGIC PARTICLES */
 
-.window {
+.particle {
     position: absolute;
-    top: 37px;
-    width: 23px;
-    height: 23px;
+    width: 5px;
+    height: 5px;
+    background: #d7bdff;
     border-radius: 50%;
-    background: #58d9f4;
-    border: 4px solid #62451e;
-    box-shadow: 0 0 15px #48d8ff;
+    box-shadow: 0 0 12px #b68aff;
+    animation: floatParticle 5s ease-in-out infinite;
 }
 
-.w1 { left: 65px; }
-.w2 { left: 115px; }
-.w3 { left: 165px; }
-.w4 { left: 215px; }
-
-/* NOSE */
-
-.nose {
-    position: absolute;
-    right: 5px;
-    top: 55px;
-    width: 35px;
-    height: 45px;
-    background: #e4b54e;
-    border-radius: 50%;
-    z-index: 3;
+.particle:nth-child(1) {
+    left: 20%;
+    top: 30%;
 }
 
-/* PROPELLER SHAFT */
-
-.propeller-shaft {
-    position: absolute;
-    left: 5px;
-    top: 73px;
-    width: 48px;
-    height: 8px;
-    background: #b7a77b;
-    border-radius: 5px;
-    z-index: 1;
+.particle:nth-child(2) {
+    left: 75%;
+    top: 25%;
+    animation-delay: 1s;
 }
 
-/* PROPELLER */
-
-.propeller {
-    position: absolute;
-    left: -8px;
-    top: 60px;
-    width: 35px;
-    height: 35px;
-    animation: spin 0.5s linear infinite;
-    z-index: 3;
+.particle:nth-child(3) {
+    left: 25%;
+    top: 70%;
+    animation-delay: 2s;
 }
 
-.blade {
-    position: absolute;
-    left: 13px;
-    top: -10px;
-    width: 10px;
-    height: 55px;
-    background: #d8c58c;
-    border: 1px solid #9a875e;
-    border-radius: 50%;
+.particle:nth-child(4) {
+    left: 80%;
+    top: 65%;
+    animation-delay: 3s;
 }
 
-.blade:nth-child(2) {
-    transform: rotate(120deg);
-}
+@keyframes floatParticle {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 0.3;
+    }
 
-.blade:nth-child(3) {
-    transform: rotate(240deg);
-}
-
-@keyframes spin {
-    to {
-        transform: rotate(360deg);
+    50% {
+        transform: translateY(-45px);
+        opacity: 1;
     }
 }
 
-/* TREASURE AREA */
+/* QUEST BOARD */
 
-.treasure-area {
-    position: relative;
-    text-align: center;
-    margin-top: 110px;
-    z-index: 3;
-}
-
-.treasure-area h2 {
-    color: #f2cf79;
-    letter-spacing: 4px;
-    font-size: 18px;
-}
-
-/* TREASURE CHEST */
-
-.chest {
-    width: 220px;
-    height: 145px;
-    margin: 35px auto 15px;
-    position: relative;
-    perspective: 700px;
-    filter: drop-shadow(0 10px 15px #00101a);
-    z-index: 4;
-}
-
-.chest-lid {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 220px;
-    height: 65px;
-    background: linear-gradient(
-        135deg,
-        #f1c15e,
-        #95601d
-    );
-    border: 5px solid #69431e;
-    border-radius: 100px 100px 8px 8px;
-    transform-origin: bottom center;
-    transform: rotateX(0deg);
-    transition: transform 1.2s ease;
-    z-index: 3;
-}
-
-.chest-body {
-    position: absolute;
-    bottom: 0;
-    width: 220px;
-    height: 90px;
-    background: linear-gradient(
-        135deg,
-        #d49b3f,
-        #70451b
-    );
-    border: 5px solid #69431e;
-    border-radius: 5px;
-    z-index: 2;
-}
-
-.chest-body::after {
-    content: "✦";
-    position: absolute;
-    top: 20px;
-    left: 92px;
-    color: #ffe28c;
-    font-size: 35px;
-}
-
-/* OPEN ANIMATION */
-
-.chest.open .chest-lid {
-    transform: rotateX(115deg);
-}
-
-.chest.open {
-    filter:
-        drop-shadow(0 0 15px #ffd36b)
-        drop-shadow(0 0 35px #ffb52e);
-}
-
-/* DATA PANEL */
-
-.data-panel {
-    max-width: 650px;
+.quest-area {
+    max-width: 760px;
     margin: 30px auto;
+    padding: 20px;
+    position: relative;
+}
+
+.quest-board {
+    background: linear-gradient(
+        135deg,
+        #49301e,
+        #24180f
+    );
+    border: 8px solid #76502c;
+    outline: 2px solid #bd9856;
+    padding: 30px;
+    box-shadow: 0 15px 40px #000;
+}
+
+.quest-board h3 {
+    text-align: center;
+    color: #e9c477;
+    letter-spacing: 4px;
+    font-size: 23px;
+    margin-top: 0;
+}
+
+.divider {
+    height: 2px;
+    background: #9c753d;
+    margin: 20px 0;
+}
+
+.quest {
+    background: #e3d2a8;
+    color: #44301c;
     padding: 25px;
-    background: rgba(3, 21, 33, 0.95);
-    border: 2px solid #c59b4e;
-    border-radius: 10px;
-    text-align: left;
+    border: 4px solid #8e6939;
+    box-shadow: inset 0 0 15px #9e865b;
+}
+
+.quest h4 {
+    margin-top: 0;
+    font-size: 20px;
+    color: #633d17;
+}
+
+.quest p {
+    line-height: 1.6;
+}
+
+.quest-status {
+    color: #e6c477;
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* REWARD */
+
+.reward {
+    margin-top: 25px;
+    background: #171522;
+    border: 2px solid #9d7a42;
+    padding: 25px;
     opacity: 0;
     transform: translateY(20px);
-    transition: opacity 1s ease, transform 1s ease;
+    transition: all 1s ease;
 }
 
-.data-panel.visible {
+.reward.visible {
     opacity: 1;
     transform: translateY(0);
 }
 
-.data-panel h3 {
-    color: #f3cf80;
+.reward h4 {
     text-align: center;
+    color: #e8c879;
     letter-spacing: 3px;
 }
 
 #api-data {
+    background: #0c0b13;
+    border: 1px solid #68532e;
     padding: 20px;
-    min-height: 70px;
-    background: #071724;
-    border: 1px solid #38657a;
-    color: #7fffd4;
+    color: #b6e5ad;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+    min-height: 80px;
     line-height: 1.6;
-}
-
-#connection-status {
-    text-align: center;
-    color: #72edb1;
 }
 
 /* BUTTON */
 
 button {
     display: block;
-    margin: 20px auto;
-    padding: 13px 25px;
-    background: #b98531;
-    color: #fff3d2;
-    border: 2px solid #e8c36c;
-    font-family: inherit;
-    cursor: pointer;
-    font-weight: bold;
+    margin: 25px auto 0;
+    padding: 15px 30px;
+    background: linear-gradient(#c49a50, #785123);
+    border: 2px solid #e5c27b;
+    color: #fff0c8;
+    font-family: Georgia, serif;
+    font-size: 14px;
     letter-spacing: 2px;
+    cursor: pointer;
     transition: 0.3s;
 }
 
 button:hover {
-    background: #d5a448;
-    transform: scale(1.05);
+    background: linear-gradient(#e2bb70, #9b6b32);
+    box-shadow: 0 0 20px #c99a4e;
 }
 
 button:disabled {
@@ -411,29 +331,31 @@ button:disabled {
 /* FOOTER */
 
 footer {
-    padding: 25px;
+    background: #100e19;
+    border-top: 2px solid #9c753d;
     text-align: center;
-    background: #041522;
-    color: #62899b;
+    padding: 25px;
+    color: #82765e;
     font-size: 12px;
+    letter-spacing: 2px;
 }
 
-/* MOBILE */
-
-@media (max-width: 500px) {
-
-    .submarine {
-        transform: scale(0.75);
-        transform-origin: top center;
-        margin-bottom: -30px;
-    }
-
-    .data-panel {
-        margin: 20px;
-    }
-
+@media(max-width: 600px) {
     header h1 {
-        font-size: 23px;
+        font-size: 24px;
+    }
+
+    .hero h2 {
+        font-size: 25px;
+    }
+
+    .quest-board {
+        padding: 15px;
+    }
+
+    .portal {
+        width: 160px;
+        height: 250px;
     }
 }
 </style>
@@ -442,80 +364,98 @@ footer {
 <body>
 
 <header>
-    <h1>USS TREASURE</h1>
-    <p>DEEP SEA EXPLORATION SYSTEM</p>
+    <h1>AZEROTH</h1>
+    <p>THE EXPLORER'S GUILD</p>
 </header>
 
-<section class="ocean">
+<section class="world">
 
-    <!-- BUBBLES -->
+    <div class="hero">
+        <h2>THE ARCANE EXPEDITION</h2>
+        <p>Beyond the known realms lies a new adventure...</p>
+    </div>
 
-    <div class="bubble"></div>
-    <div class="bubble"></div>
-    <div class="bubble"></div>
-    <div class="bubble"></div>
-    <div class="bubble"></div>
+    <!-- MAGIC PORTAL -->
 
-    <!-- SUBMARINE -->
+    <div class="portal-area">
 
-    <div class="submarine">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
 
-        <div class="propeller-shaft"></div>
-
-        <div class="propeller">
-            <div class="blade"></div>
-            <div class="blade"></div>
-            <div class="blade"></div>
-        </div>
-
-        <div class="hull">
-            <div class="window w1"></div>
-            <div class="window w2"></div>
-            <div class="window w3"></div>
-            <div class="window w4"></div>
-        </div>
-
-        <div class="nose"></div>
+        <div class="portal"></div>
 
     </div>
 
-    <!-- TREASURE -->
+    <!-- QUEST BOARD -->
 
-    <div class="treasure-area">
+    <div class="quest-area">
 
-        <h2>⚓ RECOVERED TREASURE ⚓</h2>
+        <div class="quest-board">
 
-        <div class="chest" id="chest">
-            <div class="chest-lid"></div>
-            <div class="chest-body"></div>
-        </div>
+            <h3>✦ QUEST BOARD ✦</h3>
 
-        <!-- API DATA -->
+            <div class="divider"></div>
 
-        <div class="data-panel" id="data-panel">
+            <div class="quest">
 
-            <h3>DB01 // TREASURE DATA</h3>
+                <h4>⚔ The Lost Knowledge</h4>
 
-            <p id="connection-status">
-                ● WAITING FOR DB01
-            </p>
+                <p>
+                    Adventurer, an ancient source of knowledge
+                    has been discovered beyond the portal.
+                </p>
 
-            <div id="api-data">
-                Treasure has not yet been discovered...
+                <p>
+                    Your mission is to establish contact with
+                    the ancient database and recover its secrets.
+                </p>
+
+                <p>
+                    <strong>Quest objective:</strong>
+                    Retrieve information from DB01.
+                </p>
+
+                <p>
+                    <strong>Reward:</strong>
+                    Unknown treasure and ancient knowledge.
+                </p>
+
+            </div>
+
+            <div class="quest-status" id="connection-status">
+                ● QUEST AVAILABLE
+            </div>
+
+            <button id="fetch-button" onclick="fetchData()">
+                ACCEPT QUEST
+            </button>
+
+            <!-- REWARD -->
+
+            <div class="reward" id="reward">
+
+                <h4>✦ QUEST COMPLETED ✦</h4>
+
+                <p style="text-align:center">
+                    Ancient knowledge has been recovered!
+                </p>
+
+                <div id="api-data">
+                    Awaiting the ancient knowledge...
+                </div>
+
             </div>
 
         </div>
-
-        <button id="fetch-button" onclick="fetchData()">
-            OPEN TREASURE CHEST
-        </button>
 
     </div>
 
 </section>
 
 <footer>
-    USS TREASURE // DATABASE EXPEDITION // DB01: 10.6.67.228:5000
+    AZEROTH // EXPLORER'S GUILD // DATABASE REALM: DB01
 </footer>
 
 <script>
@@ -524,23 +464,19 @@ async function fetchData() {
 
     const status = document.getElementById("connection-status");
     const output = document.getElementById("api-data");
-    const chest = document.getElementById("chest");
-    const panel = document.getElementById("data-panel");
+    const reward = document.getElementById("reward");
     const button = document.getElementById("fetch-button");
 
-    // Prevent multiple simultaneous requests
     button.disabled = true;
 
-    // Reset treasure chest
-    chest.classList.remove("open");
-    panel.classList.remove("visible");
+    reward.classList.remove("visible");
 
-    status.textContent = "● SEARCHING DB01...";
-    output.textContent = "Searching the ocean floor...";
+    status.textContent = "● CONTACTING THE ANCIENT REALM...";
+    output.textContent = "Opening the portal...";
 
     try {
 
-        // FETCH DATA FROM DB01
+        // Retrieve data from DB01
         const response = await fetch(
             "http://10.6.67.228:5000/api/data"
         );
@@ -549,32 +485,31 @@ async function fetchData() {
             throw new Error("HTTP error: " + response.status);
         }
 
-        // Read response
         const data = await response.text();
 
-        // Delay before discovering treasure
-        await new Promise(resolve => setTimeout(resolve, 800));
+        // Magical discovery delay
+        await new Promise(resolve => setTimeout(resolve, 1200));
 
-        // Open treasure chest
-        chest.classList.add("open");
-
-        status.textContent = "● TREASURE FOUND!";
-
-        // Display fetched data
         output.textContent = data;
 
-        // Reveal data panel
-        setTimeout(() => {
-            panel.classList.add("visible");
-        }, 700);
+        status.textContent = "● QUEST COMPLETED";
+
+        // Reveal the reward
+        reward.classList.add("visible");
+
+        button.textContent = "QUEST COMPLETED";
 
     } catch (error) {
 
-        status.textContent = "● CONNECTION FAILED";
+        status.textContent = "● QUEST FAILED";
 
         output.textContent =
-            "Could not retrieve treasure from DB01.\n\n" +
+            "The ancient realm could not be reached.\n\n" +
             error.message;
+
+        reward.classList.add("visible");
+
+        button.textContent = "RETRY QUEST";
 
     } finally {
 
@@ -583,7 +518,7 @@ async function fetchData() {
     }
 }
 
-// AUTOMATIC FETCH WHEN PAGE LOADS
+// Automatic data retrieval when page loads
 fetchData();
 
 </script>
