@@ -8,7 +8,6 @@ bootcmd:
 packages:
 - nginx
 - curl
-- qemu-guest-agent
 - git
 
 
@@ -44,8 +43,6 @@ runcmd:
   - git clone https://github.com/Allx85/Exam-Course.git /tmp/web
   - mkdir -p /var/www/localhost/htdocs
   - cp /tmp/web/html/index.html /var/www/localhost/htdocs/index.html
-  - chmod 644 /var/www/localhost/htdocs/index.html 
-  - rc-update add qemu-guest-agent default
-  - rc-service qemu-guest-agent start
+  - chmod 644 /var/www/localhost/htdocs/index.html
   - rc-update add nginx default
   - rc-service nginx start
