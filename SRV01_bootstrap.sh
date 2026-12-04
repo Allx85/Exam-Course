@@ -32,5 +32,5 @@ qm set 200 \
 --nameserver "10.6.67.2" \
 --net0 virtio=BC:24:11:00:02:01,bridge=vmbr0
 
-# add vm to HA cluster, keep in started state
-# ha-manager add vm:200 --state started
+# add vm to HA cluster, keep in started state, don't allow infinite reties if dead
+ha-manager add vm:200 --state started --max_restart 2 --max_relocate 1
