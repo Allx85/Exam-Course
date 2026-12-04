@@ -15,3 +15,6 @@ users:
     plain_text_passwd: "p"
     lock_passwd: false
     groups: [wheel]
+
+runcmd:
+  - mkdir /opt/gitdir
