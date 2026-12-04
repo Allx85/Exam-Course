@@ -34,4 +34,4 @@ qm set 200 \
 --net0 virtio=BC:24:11:00:02:01,bridge=vmbr0
 
 # add vm to HA cluster, keep in started state
-ha-manager add vm:200 --state started
+# ha-manager add vm:200 --state started
