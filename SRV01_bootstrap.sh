@@ -27,8 +27,7 @@ qm resize 200 scsi0 20G
 
 # config vm specific settings
 qm set 200 \
---cicustom "user=local:snippets/SRV01.yaml" \
---sshkeys /root/.ssh/authorized_keys \
+--cicustom "user=snippetslagring:snippets/alpine-srv01.yaml" \
 --ipconfig0 ip=10.6.67.227/24,gw=10.6.67.1 \
 --nameserver "10.6.67.2" \
 --net0 virtio=BC:24:11:00:02:01,bridge=vmbr0
