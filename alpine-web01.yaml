@@ -1,9 +1,6 @@
 #cloud-config
 hostname: alpine-web01
 ssh_pwauth: true
-keyboard: 
-  layout: se
-  variant: se
 
 bootcmd:
   - printf "search virt.lab\nnameserver 10.6.67.2\nnameserver 1.1.1.1\n" > /etc/resolv.conf
@@ -12,7 +9,7 @@ packages:
 - nginx
 - curl
 - git
-
+- kbd-bkeymaps
 
 users:
   - name: admin
@@ -43,6 +40,7 @@ write_files:
 
 
 runcmd:
+  - setup-keymap se se
   - git clone https://github.com/Allx85/Exam-Course.git /tmp/web
   - mkdir -p /var/www/localhost/htdocs
   - cp /tmp/web/html/index.html /var/www/localhost/htdocs/index.html
