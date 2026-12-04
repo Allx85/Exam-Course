@@ -1,6 +1,6 @@
 #Cloud-config
 
-hostname: DB01
+hostname: alpine-db01
 ssh_pwauth: true
 
 bootcmd:
