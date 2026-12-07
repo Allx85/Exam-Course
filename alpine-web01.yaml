@@ -1,16 +1,20 @@
 #cloud-config
+# Set the machine's hostname and allow SSH password authentication.
 hostname: alpine-web01
 ssh_pwauth: true
 
+# Configure DNS early during boot so network commands can resolve hostnames.
 bootcmd:
   - printf "search virt.lab\nnameserver 10.6.67.2\nnameserver 1.1.1.1\n" > /etc/resolv.conf
   
+# Install the web server and utilities used by the setup commands.
 packages:
 - nginx
 - curl
 - git
 - kbd-bkeymaps
 
+# Create the administrator account and add it to the wheel group.
 users:
   - name: admin
     plain_text_passwd: "p"
@@ -18,6 +22,7 @@ users:
     groups: [wheel]
     shell: /bin/ash
 
+# Create the login message and configure nginx's default virtual host.
 write_files:
   - path: /etc/motd
     permissions: "0644"
@@ -39,6 +44,7 @@ write_files:
       }
 
 
+# Run one-time setup commands after packages and files are in place.
 runcmd:
   - setup-keymap se se
   - git clone https://github.com/Allx85/Exam-Course.git /tmp/web

@@ -35,4 +35,4 @@ main(){
     run_bootstraps
 }
 # Print the output and make a log file
-main >&2 | tee -a "$LOGFILE"
+main | tee -a "$LOGFILE"
