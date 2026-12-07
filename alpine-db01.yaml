@@ -1,11 +1,16 @@
-#Cloud-config
+#Cloud-init configuration
 
+#Set hostname
 hostname: alpine-db01
+
+#Enable SSH password login
 ssh_pwauth: true
 
 bootcmd:
+  #Configure DNS
   - printf "search virt.lab\nnameserver 10.6.67.2\nnameserver 1.1.1.1\n" > /etc/resolv.conf
 
+#Install requierd packages
 packages:
   - mariadb
   - mariadb-client
@@ -14,6 +19,7 @@ packages:
   - py3-flask
   - py3-flask-cors
 
+#Create admin user
 users:
   - name: admin
     plain_text_passwd: "p"
@@ -22,6 +28,11 @@ users:
     shell: /bin/ash
 
 runcmd:
+  # Create directory for Git repositories
   - mkdir /opt/gitclones
+
+  # Clone project repository
   - git clone https://github.com/Allx85/Exam-Course.git /opt/gitclones
+  
+  # Start Flask API
   - flask --app /opt/gitclones/db01.py run --host=10.6.67.228
