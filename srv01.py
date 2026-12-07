@@ -8,7 +8,7 @@ cors = CORS(app, resources={r"/api/*": {"origins": "*"}})
 @app.route("/api/data")
 def test():
     r = requests.get('http://10.6.67.228:5000/api/data')
-    return str(r)
+    return r.json()
     # return "<p> test </p>"
 
 # def connect():
