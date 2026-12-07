@@ -34,5 +34,5 @@ main(){
     check_vmids
     run_bootstraps
 }
-# Print the output and make a log file
+# Print the output and make a log file in /var/log/avtal_bootstrap/
 main | tee -a "$LOGFILE"
