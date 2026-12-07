@@ -39,7 +39,7 @@
         } catch (error) {
           console.error("Request or response handling failed:", error);
           status.textContent = error.name === "AbortError"
-            ? "The request timed out after 7 seconds."
+            ? "The request timed out after 7 seconds, cannot connect to SRV01."
             : `Request failed: ${error.message}`;
         } finally {
           clearTimeout(timeoutId);
