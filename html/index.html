@@ -18,8 +18,10 @@
         const container = document.getElementById("container");
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 7000);
+        const status = document.createElement("p");
 
-        container.textContent = "Loading…";
+        status.textContent = "Loading…";
+        container.appendChild(status);
 
         try {
           const response = await fetch(url, { signal: controller.signal });
@@ -29,17 +31,16 @@
             throw new Error(`StatusCode: ${response.status}`);
           }
           const result = await response.json();
-          console.log(result);
-          console.log(response);
+          status.textContent = "Data received from SRV01.";
 
-          container.innerHTML = `
-          <p>${JSON.stringify(result)}</p>
-          `;
-
-          console.log(result);
+          const output = document.createElement("pre");
+          output.textContent = JSON.stringify(result, null, 2);
+          container.appendChild(output);
         } catch (error) {
           console.error("Request or response handling failed:", error);
-          container.textContent = "Something went wrong, cannot connect to SRV01. Please try again later.";
+          status.textContent = error.name === "AbortError"
+            ? "The request timed out after 7 seconds."
+            : `Request failed: ${error.message}`;
         } finally {
           clearTimeout(timeoutId);
         }
