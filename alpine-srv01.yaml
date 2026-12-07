@@ -11,6 +11,7 @@ packages:
   - py3-flask
   - py3-flask-cors
   - py3-requests
+  - kbd-bkeymaps
 
 users:
   - name: admin
@@ -19,6 +20,7 @@ users:
     groups: [wheel]
 
 runcmd:
+  - setup-keymap se se
   - mkdir /opt/gitdir
   - git clone https://github.com/Allx85/Exam-Course.git /opt/gitdir
   - flask --app /opt/gitdir/srv01.py run --host=10.6.67.227

@@ -18,6 +18,7 @@ packages:
   - python3
   - py3-flask
   - py3-flask-cors
+  - kbd-bkeymaps
 
 #Create admin user
 users:
@@ -28,6 +29,9 @@ users:
     shell: /bin/ash
 
 runcmd:
+  # Set keyboardlayout to Swedish
+  - setup-keymap se se
+
   # Create directory for Git repositories
   - mkdir /opt/gitclones
 
