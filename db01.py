@@ -10,7 +10,7 @@ CORS(db_api, origins=["http://10.6.67.227"])
 #Create GET endpoint
 @db_api.route("/api/data", methods=["GET"])
 def get_data():
-    # Return string as JSON
+    # Return JSON
     return jsonify({
         "company": "Avtalsbyrån AB",
         "server": "DB01",
