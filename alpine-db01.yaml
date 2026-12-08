@@ -65,6 +65,6 @@ runcmd:
   - git clone https://github.com/Allx85/Exam-Course.git /opt/gitclones
 
   # Register service for automatic startup
-  - rc-update add db01-api default
+  #- rc-update add db01-api default
   # Start service now
-  - rc-service db01-api start
+  #- rc-service db01-api start
