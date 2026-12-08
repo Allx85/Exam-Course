@@ -2,9 +2,11 @@
 hostname: SRV01
 ssh_pwauth: true
 
+# resolve hostname, needed for automatic network settings
 bootcmd:
 - printf "search virt.lab\nnameserver 10.6.67.2\n" > /etc/resolv.conf
 
+# automatically install needed packages 
 packages:
   - git
   - python3
@@ -13,14 +15,27 @@ packages:
   - py3-requests
   - kbd-bkeymaps
 
+# create admin user with sudo permissions
 users:
   - name: admin
     plain_text_passwd: "p"
     lock_passwd: false
     groups: [wheel]
 
+# create automatic persistent flask server
+write_files:
+  - path: /etc/init.d/srv01-api
+    owner: root:root
+    permissions: '0755'
+    content: |
+      #!/sbin/openrc-run
+
+      command="/usr/bin/flask"
+      command_args="--app /opt/gitdir/srv01.py run --host=10.6.67.227"
+
+
+# run final setup commands
 runcmd:
   - setup-keymap se se
   - mkdir /opt/gitdir
   - git clone https://github.com/Allx85/Exam-Course.git /opt/gitdir
-  - flask --app /opt/gitdir/srv01.py run --host=10.6.67.227
