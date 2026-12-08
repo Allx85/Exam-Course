@@ -29,29 +29,29 @@ users:
     shell: /bin/ash
 
 # Create OpenRC service for Flask API
-write_files:
-  - path: /etc/init.d/db01-api
-    owner: root:root
-    permissions: '0755'
-    content: |
-      #!/sbin/openrc-run
+# write_files:
+#   - path: /etc/init.d/db01-api
+#     owner: root:root
+#     permissions: '0755'
+#     content: |
+#       #!/sbin/openrc-run
 
-      # Set service name and description
-      name="DB01 Flask Api"
-      description="Flask API for DB01"
+#       # Set service name and description
+#       name="DB01 Flask Api"
+#       description="Flask API for DB01"
 
-      # Define Flask executable and startup arguments
-      command="/usr/bin/flask"
-      command_args="--app /opt/gitclones/db01.py run --host=10.6.67.228 --port=5000"
+#       # Define Flask executable and startup arguments
+#       command="/usr/bin/flask"
+#       command_args="--app /opt/gitclones/db01.py run --host=10.6.67.228 --port=5000"
 
-      # Run service in background and store process ID
-      command_background=true
-      pidfile="/run/db01-api.pid"
+#       # Run service in background and store process ID
+#       command_background=true
+#       pidfile="/run/db01-api.pid"
 
-      # Require network to be available before starting
-      depend() {
-          need net
-      }
+#       # Require network to be available before starting
+#       depend() {
+#           need net
+#       }
 
 
 runcmd:
