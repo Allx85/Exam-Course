@@ -1,4 +1,4 @@
-# Cloud-init configuration
+#cloud-config
 
 # Set hostname
 hostname: alpine-db01
