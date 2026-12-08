@@ -5,12 +5,11 @@ ssh_pwauth: true
 
 # Configure DNS early during boot so network commands can resolve hostnames.
 bootcmd:
-  - printf "search virt.lab\nnameserver 10.6.67.2\nnameserver 1.1.1.1\n" > /etc/resolv.conf
+  - printf "search virt.lab\nnameserver 10.6.67.2" > /etc/resolv.conf
   
 # Install the web server and utilities used by the setup commands.
 packages:
 - nginx
-- curl
 - git
 - kbd-bkeymaps
 

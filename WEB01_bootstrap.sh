@@ -27,7 +27,7 @@ qm resize $VMID scsi0 20G
 qm set $VMID \
   --cicustom "user=snippetslagring:snippets/$YAMLNAME" \
   --ipconfig0 ip=10.6.67.226/24,gw=10.6.67.1 \
-  --nameserver "10.6.67.2 1.1.1.1" \
+  --nameserver "10.6.67.2" \
   --serial0 socket \
   --net0 "$NETWORK"
 
