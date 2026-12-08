@@ -44,3 +44,5 @@ runcmd:
   - setup-keymap se se
   - mkdir /opt/gitdir
   - git clone https://github.com/Allx85/Exam-Course.git /opt/gitdir
+  - rc-update add srv01-api default
+  - rc-service srv01-api start
