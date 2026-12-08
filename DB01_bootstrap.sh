@@ -3,7 +3,7 @@ DIR="$(dirname "$(readlink -f "$0")")"
 "$DIR/template.sh"
 
 # copy yaml to snippets
-cp ./alpine-db01.yaml /mnt/pve/snippetslagring/snippets/
+cp "$DIR/alpine-db01.yaml" /mnt/pve/snippetslagring/snippets/
 
 #TEMPLATE
 TEMPLATE=9000
