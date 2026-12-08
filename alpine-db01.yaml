@@ -6,8 +6,8 @@ hostname: alpine-db01
 # Enable SSH password login
 ssh_pwauth: true
 
+# Configure DNS
 bootcmd:
-  # Configure DNS
   - printf "search virt.lab\nnameserver 10.6.67.2\nnameserver 1.1.1.1\n" > /etc/resolv.conf
 
 # Install requierd packages
@@ -27,6 +27,8 @@ users:
     lock_passwd: false
     groups: [wheel]
     shell: /bin/ash
+
+
 
 runcmd:
   # Set keyboardlayout to Swedish
