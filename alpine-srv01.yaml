@@ -30,9 +30,14 @@ write_files:
     content: |
       #!/sbin/openrc-run
 
+      name="SRV01 Flask API"
+      description="Flask routing between WEB and DB"
+
       command="/usr/bin/flask"
       command_args="--app /opt/gitdir/srv01.py run --host=10.6.67.227"
 
+      command_background=true
+      pidfile="/run/srv01-api.pid"
 
 # run final setup commands
 runcmd:
