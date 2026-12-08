@@ -57,7 +57,9 @@ runcmd:
   # Clone project repository
   - git clone https://github.com/Allx85/Exam-Course.git /opt/gitclones
 
+  # Enable db01 API to start automatically at boot
   - rc-update add db01-api default
-  - rc-service db01-api start
   
- # - flask --app /opt/gitclones/db01.py run --host=10.6.67.228 --port=5000
+  # Start db01 API service
+  - rc-service db01-api start
+
