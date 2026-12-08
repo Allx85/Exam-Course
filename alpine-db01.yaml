@@ -6,6 +6,7 @@ hostname: alpine-db01
 # Enable SSH password login
 ssh_pwauth: true
 
+# Configure DNS
 bootcmd:
   # Configure DNS
   - printf "search virt.lab\nnameserver 10.6.67.2" > /etc/resolv.conf
@@ -28,6 +29,25 @@ users:
     groups: [wheel]
     shell: /bin/ash
 
+write_files:
+  - path: /etc/init.d/db01-api
+    owner: root:root
+    permissions: '0755'
+    content: |
+      #!/sbin/openrc-run
+      name="DB01 Flask API"
+      description="Flask API for DB01"
+
+      command="/usr/bin/flask"
+      command_args="--app /opt/gitclones/db01.py run --host=10.6.67.228 --port=5000"
+
+      command_background=true
+      pidfile="/run/db01-api.pid"
+
+      depend() {
+          need net
+      }
+
 runcmd:
   # Set keyboardlayout to Swedish
   - setup-keymap se se
@@ -38,5 +58,9 @@ runcmd:
   # Clone project repository
   - git clone https://github.com/Allx85/Exam-Course.git /opt/gitclones
 
-  #
-  - flask --app /opt/gitclones/db01.py run --host=10.6.67.228 --port=5000
+  # Enable db01 API to start automatically at boot
+  - rc-update add db01-api default
+  
+  # Start db01 API service
+  - rc-service db01-api start
+
